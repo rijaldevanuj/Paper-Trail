@@ -19,7 +19,7 @@ The second command runs TypeScript and the automated tests. The third builds the
 - **Morning triage:** On a fresh import there are 12 references, 11 open, four late, four at risk and two on hold. The counts overlap. Click a total to filter, or combine the stage and status menus. Try **Late + On hold**: only **PT-1009** matches.
 - **Update:** Open **PT-1003**. Type a staff name, then put the order on hold with a reason. Reopen to see the history. Resume, then advance. Each is a distinct change. The name is editable in the drawer or via the initials at the top right. Only the operator name is remembered locally.
 - **Tracking:** Open **/track**. Try **PT-1003** and **mei.tanaka@example.com**. Try a mismatched email, then the correct one. While held, the tracker shows a pause at the saved step, not the internal reason.
-- **Independent customer server:** Run `npm run tracker` for **http://127.0.0.1:5174/track**. This uses the same database but does not register the list, history or change endpoints. The default port is a staff demo with a switch between views. Keep that port private: the typed name identifies an edit but does not authenticate anyone.
+- **Independent customer server:** Run `npm run tracker` . This uses the same database but does not register the list, history or change endpoints. The default port is a staff demo with a switch between views. Keep that port private: the typed name identifies an edit but does not authenticate anyone.
 
 ## Assumptions and data decisions
 
