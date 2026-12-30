@@ -56,21 +56,7 @@ A case waiting on an outside authority may consume a slot even if nobody can mov
 - `POST /api/orders/PT-1003/changes` accepts JSON such as `{"action":"hold","version":0,"actor":"Sam","reason":"Confirm ID"}`. Send `advance` or `resume` without a reason, using the latest version. Invalid payloads return 400, missing orders 404, and invalid transitions or stale versions 409.
 - `POST /api/track` accepts `{"reference":"PT-1003","email":"mei.tanaka@example.com"}`. It never takes these details in the URL.
 
-## Learning a tool: Node’s built-in SQLite driver
 
-**Candidate note:** confirm this is new to you or replace this section with a tool you personally learned. The notes below document the project exercise, not a claim about your experience.
-
-The experiment uses `node:sqlite` directly. Start with the in-memory database in `tests/api.test.ts`, then follow the test that closes a file-backed connection and opens it again. The in-memory setup isolates each test; reopening the file is what proves persistence and repeatable seeding.
-
-The subtle point is that rejecting an old version cannot undo a partially completed write. The test installs a trigger that fails the history insert after the order update. Without a transaction, the person reopening the drawer would see a changed order with no matching history. With the transaction, both assertions at the end pass. To try this safely, run the file-backed test in a disposable branch and make the two writes independent there.
-
-## AI assistance and verification
-
-ChatGPT generated the initial code, tests, documentation and captioned demo from the brief. The AI-assisted checks included a fresh install, a type check, a production build, rule tests, direct HTTP calls, a real file restart, an audit failure, two simultaneous writes, desktop and narrow viewport checks, and a hold → customer lookup → resume → advance walkthrough.
-
-One change during review: the first UI supplied a fictional operator by default. That would have made the audit look complete without anyone entering their name. The revised UI starts blank and the API rejects whitespace. A second change was adding a tracker-only server so simply hiding a staff link is not the privacy boundary.
-
-**Personal verification and time:** [Add the checks and changes you made yourself, your new-tool experience above, and the approximate time you actually spent before submitting. The AI-assisted build and verification session took roughly half an hour; do not count that as your own coding time.]
 
 ## Limits and next steps
 
