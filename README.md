@@ -12,7 +12,7 @@ npm run check
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173/**. The second command runs TypeScript and the automated tests. The third builds the UI, starts the API and creates `data/papertrail.sqlite` from `orders.json`. Restart it to rebuild after source edits. Repeated starts preserve edits; stop the server and move the database out of `data/` for a fresh demo. Tests use independent temporary or in-memory databases.
+The second command runs TypeScript and the automated tests. The third builds the UI, starts the API and creates `data/papertrail.sqlite` from `orders.json`. Restart it to rebuild after source edits. Repeated starts preserve edits; stop the server and move the database out of `data/` for a fresh demo. Tests use independent temporary or in-memory databases.
 
 ### Try it
 
